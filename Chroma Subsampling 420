@@ -1,0 +1,28 @@
+1. Chrominace - Sắc độ
+
+Ký hiệu là C. Đây là thông tin về màu sắc (sắc thái, độ bão hòa) tác biệt với độ sáng.  
+Trong Video kĩ thuật số như YCbCr (or YUV) tín hiệu Video được chia làm 3 thành phần:  
++ Y (Luminance): Độ sáng (brightness) của hình ảnh. (bổ sung 1: Mắt người nhạy cảm với độ sáng hơn là màu sắc)  
++ Cb (Chroma Blue) or U: Đây là tín hiệu chênh lệnh màu xanh lam (Blue - diff chroma component)  
++ Cr (Chroma Red) or V: tương tự với chênh lệch màu đỏ.RDCC  
+
+2. Tỷ lệ lấy mẫu sắc độ (4:2:0)  
+4:2:0 là một tỷ lệ từ lấy mẫu sắc độ, tên gọi Chroma Subsampling ratio, là kỹ thuật nén dữ liệu bằng cách giảm thông tin màu sắc CbCr  
+mà vẫn giữ nguyên thông tin độ sáng (Y). dựa trên bổ sung 1.  
+
+Lý giải: Có một khối pixel giả định với kích thước 4 pixel ngang x 2 pixel dọc.  
++ Số đầu tiên 4: Luôn có 4 mẫu độ sáng (Y) trong hàng đầu tiên của khối 4x2 pixel. Độ sáng được lấy mẫu đầy đủ.  
++ Số thứ hai 2: Có 2 mẫu sắc độ CbCr được lấy mẫu trong hàng đầu tiên (4pixel).  
++ Số thứ ba 0: Có 0 mẫu sắc độ CbCr được lấy mẫu trong hàng thứ 2 (4 pixel).  
+-> Tỷ lệ 4:2:0 thì thông tin màu sắc Cb Cr chỉ được lấy mẫu ở 1 nửa độ phân giải theo chiều ngang và 1 nửa độ phân giải theo chiều dọc so với độ sáng. Hiểu nôm na là cứ mỗi 4 pixel độ sáng Y thì chỉ có một mẫu Cb và 1 mẫu Cr.  
+-> Tỷ lệ này là 1 lựa chọn trong việc nén dữ liệu, lúc này kích thước dữ liệu MÀU chỉ còn bằng 1/4 so với tỷ lệ không nén 4:4:4. Còn tỷ lệ dữ liệu màu so với độ sáng là 1:4 (tổng lượng dữ liệu màu giảm đi 50% so với 4:4:4)  
+
+Với định dạng nén màu sắc 4:2:0 này được sử dụng trong tiêu chuẩn video tiêu dùng:  
+- Mã hóa video MPEG-2/H.262.  
+- Mã hóa video H.264/MPEG-4 AVC và HEVC (H.265).  
+- Định dạng ảnh JPEG/JFIF & WebP.  
+Ví dụ 1 cách định nghĩa có liên quan:  
+typedef enum {
+  STUB_YCBCR_TYPE_420 = 0,
+  STUB_YCBCR_TYPE_422 = 1.
+}STUB_YuvType_e;
